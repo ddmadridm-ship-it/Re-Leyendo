@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re Leyendo - Librería & Venta de Libros Usados</title>
+    <style>
+        body { font-family: 'Georgia', 'Segoe UI', serif; background-color: #fcfbf9; margin: 0; padding: 0; color: #2c2420; }
+        
+        .top-banner { background-color: #c87d53; color: #fff; text-align: center; padding: 10px; font-size: 0.85rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; font-family: 'Segoe UI', sans-serif; }
+        
+        header { background-color: #3d2b1f; color: #f5efe6; padding: 2rem 1rem; text-align: center; border-bottom: 4px solid #c87d53; }
+        header h1 { margin: 0; font-size: 2.3rem; letter-spacing: 2px; text-transform: uppercase; font-family: 'Georgia', serif; color: #f7ebe1; }
+        header p { margin: 6px 0 0 0; font-style: italic; color: #d1bfae; font-size: 1.05rem; }
+        
+        .container { max-width: 1050px; margin: auto; padding: 2rem 1rem; padding-bottom: 120px; } 
+        h2 { text-transform: uppercase; font-size: 1.25rem; letter-spacing: 1px; border-bottom: 2px solid #c87d53; padding-bottom: 10px; color: #3d2b1f; font-family: 'Segoe UI', sans-serif; }
+        
+        .filtros-container { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 25px; border: 1px solid #e2d7cc; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-family: 'Segoe UI', sans-serif; }
+        
+        .buscador-container { width: 100%; }
+        .buscador-container input { width: 100%; padding: 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 1rem; box-sizing: border-box; outline: none; font-family: inherit; background-color: #fdfcfb; }
+        .buscador-container input:focus { border-color: #c87d53; background-color: #fff; }
+
+        .filtro-grupo { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; }
+        .filtro-grupo label { font-weight: bold; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: #524338; white-space: nowrap; }
+        .filtro-grupo select { flex: 1; padding: 9px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 0.9rem; background-color: #fcfbf9; cursor: pointer; outline: none; font-family: inherit; width: 100%; }
+        .filtro-grupo select:focus { border-color: #c87d53; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+        .card { background: #fff; padding: 1.2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #e2d7cc; display: flex; flex-direction: column; position: relative; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 210px; object-fit: contain; border-radius: 4px; background-color: #fcfbf9; margin-bottom: 12px; border: 1px solid #f0e6dd; }
+        .card h3 { font-size: 1.1rem; margin: 8px 0 4px 0; color: #1f1713; font-family: 'Georgia', serif; line-height: 1.3; }
+        .autor-text { font-size: 0.88rem; color: #6b574b; font-style: italic; margin-bottom: 8px; }
+        
+        .tag-categoria { display: inline-block; background-color: #f2eae1; color: #524338; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; margin-bottom: 6px; font-family: 'Segoe UI', sans-serif; }
+        
+        .especificaciones { font-size: 0.82rem; color: #4a3b32; margin: 6px 0 14px 0; line-height: 1.4; background: #faf5f0; padding: 8px; border-radius: 4px; border-left: 3px solid #c87d53; text-align: left; font-family: 'Segoe UI', sans-serif; }
+
+        .card .price { font-weight: bold; font-size: 1.25rem; color: #3d2b1f; margin-bottom: 15px; font-family: 'Segoe UI', sans-serif; }
+        
+        .btn { background-color: #3d2b1f; color: #fff; border: none; padding: 12px; width: 100%; cursor: pointer; border-radius: 6px; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; transition: background 0.2s; margin-top: auto; font-family: 'Segoe UI', sans-serif; }
+        .btn:hover { background-color: #c87d53; }
+        
+        #cart { display: none; }
+        
+        .flotante-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 1000; font-family: 'Segoe UI', sans-serif; }
+        .whatsapp-flotante { background-color: #25D366; color: white; padding: 14px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+        .whatsapp-flotante:hover { transform: scale(1.05); }
+
+        .carrito-flotante { background-color: #3d2b1f; color: white; padding: 14px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; cursor: pointer; border: none; font-family: inherit; }
+        .carrito-flotante:hover { transform: scale(1.05); }
+        .badge { background-color: #c87d53; color: #fff; border-radius: 50%; padding: 2px 8px; font-size: 0.85rem; margin-left: 8px; font-weight: bold;}
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; font-family: 'Segoe UI', sans-serif; }
+        .modal-content { background-color: #fff; padding: 2rem; border-radius: 10px; width: 90%; max-width: 500px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; }
+        
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2d7cc; padding-bottom: 10px; margin-bottom: 15px; }
+        .modal-header h2 { margin: 0; border: none; padding: 0; font-size: 1.3rem; text-transform: uppercase; color: #3d2b1f; }
+        .btn-close { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #a0aec0; line-height: 1; }
+        .btn-close:hover { color: #1a202c; }
+
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #edf2f7; }
+        .cart-item span { font-size: 0.95rem; }
+        .btn-remove { background: none; color: #a61c1c; border: none; font-size: 1.2rem; cursor: pointer; font-weight: bold; padding: 0 10px; }
+        
+        .total-section { text-align: right; margin-top: 20px; }
+        .total-section h3 { margin: 0 0 15px 0; font-size: 1.4rem; border: none; color: #3d2b1f; }
+        
+        .botones-accion { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .btn-seguir { background-color: #f2eae1; color: #524338; border: 1px solid #cbd5e0; padding: 12px; font-size: 0.9rem; cursor: pointer; border-radius: 6px; font-weight: bold; text-transform: uppercase;}
+        .btn-seguir:hover { background-color: #e2d7cc; }
+        .btn-pedir { background-color: #25D366; color: white; font-size: 1rem; padding: 14px; cursor: pointer; border: none; border-radius: 6px; font-weight: bold; text-transform: uppercase;}
+        .btn-pedir:hover { background-color: #1ebe5d; }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        📖 Envíos a todo Chile | Libros usados en excelente estado & Títulos seleccionados 📚
+    </div>
+
+    <header>
+        <h1>Re Leyendo</h1>
+        <p>Librería & Catálogo de Venta de Libros Usados</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Catálogo de Libros Disponibles</h2>
+        
+        <div class="filtros-container">
+            <div class="buscador-container">
+                <input type="text" id="buscador" placeholder="🔍 Buscar por título, autor o detalle (Ej. Cortázar, Vargas Llosa, 2002...)" onkeyup="aplicarFiltros()">
+            </div>
+
+            <div class="filtro-grupo">
+                <label for="filtro-autor">Autor:</label>
+                <select id="filtro-autor" onchange="aplicarFiltros()">
+                    <option value="todos">Todos los autores</option>
+                </select>
+            </div>
+
+            <div class="filtro-grupo">
+                <label for="filtro-ano">Año:</label>
+                <select id="filtro-ano" onchange="aplicarFiltros()">
+                    <option value="todos">Todos los años</option>
+                </select>
+            </div>
+            
+            <div class="filtro-grupo">
+                <label for="orden-precio">Orden:</label>
+                <select id="orden-precio" onchange="aplicarFiltros()">
+                    <option value="destacados"> Relevancia </option>
+                    <option value="menor">Precio: Menor a Mayor</option>
+                    <option value="mayor">Precio: Mayor a Menor</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productos">
+            <p style="text-align:center; grid-column: 1 / -1;">Cargando inventario de libros desde Google Sheets...</p>
+        </div>
+
+        <div id="cart">
+            <h2>Tu Carrito de Libros</h2>
+            <div id="cart-items-oculto"></div>
+        </div>
+    </div>
+
+    <div class="flotante-container">
+        <button class="carrito-flotante" onclick="abrirCarrito()">
+            🛒 Mi Pedido <span class="badge" id="cart-badge">0</span>
+        </button>
+        <a id="btn-whatsapp-flotante" href="#" class="whatsapp-flotante" target="_blank">
+            💬 Consultas por WhatsApp
+        </a>
+    </div>
+
+    <div class="modal-overlay" id="modal-carrito">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Carrito de Compras</h2>
+                <button class="btn-close" onclick="cerrarCarrito()">&times;</button>
+            </div>
+            
+            <div id="cart-items-modal">
+                <p style="color: #777; text-align: center;">Tu carrito está vacío.</p>
+            </div>
+            
+            <div class="total-section">
+                <h3>Total: $<span id="total-modal">0</span></h3>
+            </div>
+
+            <div class="botones-accion">
+                <button class="btn-seguir" onclick="cerrarCarrito()">🔙 Continuar mirando libros</button>
+                <button class="btn-pedir" onclick="enviarWhatsApp()">📲 Encargar por WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const miNumeroWhatsApp = "56945053515"; 
+        const urlGoogleSheetsCSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR1Hjt8ZQYOSp86LC04NkJ7eILzkb11Y8-BxWes0YXG2R5jbIBVk22H69w6BsP8L0leeJcB_02acawM/pub?output=csv"; 
+
+        let carrito = [];
+        let productos = []; 
+        let productosActuales = []; 
+
+        async function cargarCatalogo() {
+            // Actualizar enlace directo de consultas flotante
+            document.getElementById('btn-whatsapp-flotante').href = `https://wa.me/${miNumeroWhatsApp}?text=Hola!%20Tengo%20una%20consulta%20sobre%20sus%20libros%20en%20Re%20Leyendo.`;
+
+            try {
+                const respuesta = await fetch(urlGoogleSheetsCSV);
+                const textoCSV = await respuesta.text();
+                const filas = textoCSV.split('\n');
+                productos = [];
+                
+                for(let i = 1; i < filas.length; i++) {
+                    if(!filas[i].trim()) continue;
+                    const columnas = filas[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                    
+                    if (columnas.length >= 7) {
+                        const limpiar = (texto) => texto ? texto.replace(/^"|"$/g, '').trim() : "";
+                        
+                        let estadoLibro = limpiar(columnas[6]).toLowerCase();
+
+                        // EXCLUIR AUTOMÁTICAMENTE SI NO ESTÁ "DISPONIBLE" O SI ES "VENDIDO"
+                        if (estadoLibro !== "disponible") {
+                            continue; 
+                        }
+
+                        let valorPrecio = limpiar(columnas[5]).replace(/\$/g, '').replace(/\./g, '');
+                        let urlImagen = (columnas.length >= 8 && limpiar(columnas[7]) !== "") 
+                            ? limpiar(columnas[7]) 
+                            : `https://via.placeholder.com/300x400/f2eae1/3d2b1f?text=${encodeURIComponent(limpiar(columnas[0]))}`;
+
+                        productos.push({
+                            id: i, 
+                            titulo: limpiar(columnas[0]),
+                            autor: limpiar(columnas[1]),
+                            paginas: limpiar(columnas[2]),
+                            ano: limpiar(columnas[3]),
+                            condicion: limpiar(columnas[4]),
+                            precio: parseInt(valorPrecio) || 0,
+                            estado: estadoLibro,
+                            imagen: urlImagen
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error("Error al obtener los datos del Sheets:", error);
+            }
+            
+            poblarOpcionesFiltros();
+            aplicarFiltros();
+        }
+
+        function poblarOpcionesFiltros() {
+            const selectAutor = document.getElementById('filtro-autor');
+            const selectAno = document.getElementById('filtro-ano');
+
+            selectAutor.innerHTML = '<option value="todos">Todos los autores</option>';
+            selectAno.innerHTML = '<option value="todos">Todos los años</option>';
+
+            const autoresUnicos = [...new Set(productos.map(p => p.autor))].filter(Boolean).sort();
+            const anosUnicos = [...new Set(productos.map(p => p.ano))].filter(Boolean).sort((a, b) => b.localeCompare(a));
+
+            autoresUnicos.forEach(autor => {
+                const opt = document.createElement('option');
+                opt.value = autor.toLowerCase();
+                opt.textContent = autor;
+                selectAutor.appendChild(opt);
+            });
+
+            anosUnicos.forEach(ano => {
+                const opt = document.createElement('option');
+                opt.value = ano.toLowerCase();
+                opt.textContent = ano;
+                selectAno.appendChild(opt);
+            });
+        }
+
+        function aplicarFiltros() {
+            const autorSeleccionado = document.getElementById('filtro-autor').value.toLowerCase();
+            const anoSeleccionado = document.getElementById('filtro-ano').value.toLowerCase();
+            const ordenSeleccionado = document.getElementById('orden-precio').value;
+            const terminoBuscado = document.getElementById('buscador').value.toLowerCase();
+
+            productosActuales = productos.filter(p => {
+                const cumpleAutor = (autorSeleccionado === 'todos') || p.autor.toLowerCase() === autorSeleccionado;
+                const cumpleAno = (anoSeleccionado === 'todos') || p.ano.toLowerCase() === anoSeleccionado;
+                const cumpleBusqueda = (terminoBuscado === "") || 
+                    p.titulo.toLowerCase().includes(terminoBuscado) || 
+                    p.autor.toLowerCase().includes(terminoBuscado) ||
+                    p.condicion.toLowerCase().includes(terminoBuscado) ||
+                    p.ano.toLowerCase().includes(terminoBuscado);
+
+                return cumpleAutor && cumpleAno && cumpleBusqueda;
+            });
+
+            if (ordenSeleccionado === 'menor') {
+                productosActuales.sort((a, b) => a.precio - b.precio);
+            } else if (ordenSeleccionado === 'mayor') {
+                productosActuales.sort((a, b) => b.precio - a.precio);
+            }
+
+            mostrarProductos();
+        }
+
+        function mostrarProductos() {
+            const contenedor = document.getElementById('productos');
+            contenedor.innerHTML = '';
+            
+            if (productosActuales.length === 0) {
+                contenedor.innerHTML = '<p style="text-align:center; grid-column: 1 / -1; padding: 2rem;">No hay libros disponibles con esos criterios de búsqueda.</p>';
+                return;
+            }
+
+            productosActuales.forEach((libro, indice) => {
+                let htmlPrecio = `<p class="price">$${libro.precio.toLocaleString()}</p>`;
+                
+                let especHTML = `
+                    <div class="especificaciones">
+                        <strong>Edición / Año:</strong> ${libro.ano}<br>
+                        <strong>Condición:</strong> ${libro.condicion}<br>
+                        <strong>Páginas:</strong> ${libro.paginas}
+                    </div>
+                `;
+                
+                contenedor.innerHTML += `
+                    <div class="card">
+                        <img src="${libro.imagen}" alt="${libro.titulo}" onerror="this.src='https://via.placeholder.com/300x400/f2eae1/3d2b1f?text=Libro'">
+                        <h3>${libro.titulo}</h3>
+                        <div class="autor-text">Por ${libro.autor}</div>
+                        <div><span class="tag-categoria">Edición ${libro.ano}</span></div>
+                        ${especHTML}
+                        ${htmlPrecio}
+                        <button class="btn" onclick="agregarAlCarrito(${indice})">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function abrirCarrito() {
+            document.getElementById('modal-carrito').style.display = 'flex';
+        }
+
+        function cerrarCarrito() {
+            document.getElementById('modal-carrito').style.display = 'none';
+        }
+
+        function agregarAlCarrito(indicePantalla) {
+            const libro = productosActuales[indicePantalla];
+            carrito.push(libro);
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            const contenedorCarrito = document.getElementById('cart-items-modal');
+            const spanTotal = document.getElementById('total-modal');
+            const badge = document.getElementById('cart-badge');
+            
+            contenedorCarrito.innerHTML = '';
+            let total = 0;
+            
+            badge.innerText = carrito.length;
+            
+            if(carrito.length === 0) {
+                contenedorCarrito.innerHTML = '<p style="color: #777; text-align: center;">Tu carrito está vacío.</p>';
+            } else {
+                carrito.forEach((item, indice) => {
+                    total += item.precio;
+                    contenedorCarrito.innerHTML += `
+                        <div class="cart-item">
+                            <span>📖 ${item.titulo} (${item.ano})</span>
+                            <div>
+                                <span style="font-weight:bold;">$${item.precio.toLocaleString()}</span>
+                                <button class="btn-remove" onclick="quitarDelCarrito(${indice})">×</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            spanTotal.innerText = total.toLocaleString();
+        }
+
+        function quitarDelCarrito(indice) {
+            carrito.splice(indice, 1);
+            actualizarCarritoUI();
+        }
+
+        function enviarWhatsApp() {
+            if(carrito.length === 0) {
+                alert('¡El carrito está vacío! Selecciona al menos un libro.');
+                return;
+            }
+            
+            let mensaje = "Hola Re Leyendo! Quisiera solicitar/comprar el siguiente pedido de libros:%0A%0A";
+            let total = 0;
+            
+            carrito.forEach(item => {
+                mensaje += `📚 *${item.titulo}* (Edición ${item.ano} - ${item.autor}) - $${item.precio.toLocaleString()}%0A`;
+                total += item.precio;
+            });
+            
+            mensaje += `%0A*Total a Pagar: $${total.toLocaleString()}*%0A%0AQuedo a la espera para coordinar el pago y el envío. ¡Muchas gracias!`;
+            
+            window.open(`https://wa.me/${miNumeroWhatsApp}?text=${mensaje}`, '_blank');
+        }
+
+        window.onload = cargarCatalogo;
+    </script>
+</body>
+</html>
